@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tourist App - SOS</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ff6b6b, #f06595);
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+  h1 { text-align: center; margin-bottom: 50px; font-size: 2em; }
+  #sosBtn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 50px 80px;
+    font-size: 2em;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,0,0,0.7);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #sosBtn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(255,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+<h1>Tourist App</h1>
+<button id="sosBtn">🚨 SOS</button>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  // 🔹 Firebase config
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    databaseURL: "YOUR_DB_URL",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MSG_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // 🔹 Send SOS
+  document.getElementById("sosBtn").addEventListener("click", () => {
+    db.ref("sos/status").set(true);
+    alert("SOS Sent!");
+  });
+</script>
+</body>
+</html>
